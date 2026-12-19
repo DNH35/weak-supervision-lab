@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weaksup"
+version = "0.1.0"
+description = "Learning from weak, aggregate and indirect supervision in PyTorch: exact latent-label likelihoods, weak-label losses, and a benchmark suite."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Duy Nguyen" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "torch>=2.0",
+]
+keywords = ["weak supervision", "pytorch", "multiple instance learning", "noisy labels", "label shift"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Repository = "https://github.com/DNH35/weak-supervision-lab"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+filterwarnings = ["ignore::UserWarning"]
+markers = [
+    "slow: trains a CNN end to end (about 20 s to 2 min each on CPU); deselect with -m 'not slow'",
+    "mnist: runs on real MNIST (downloads about 11 MB once); enable with --mnist",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = [
+    "N803",   # math-style argument names (B, L, K) in numerical code
+    "N806",   # math-style variable names (K, L, T) in numerical code
+    "N812",   # `import torch.nn.functional as F` is the PyTorch convention
+    "RUF002", # unicode in docstrings (∝)
+    "B023",   # closures in loops are evaluated immediately in tests
+]
